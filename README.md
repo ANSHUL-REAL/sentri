@@ -4,12 +4,15 @@
 
 Built by **Anshul Nautiyal and Pranav Ajit** for the iQOO Builders Cup Open Innovation track.
 
+**Status · Early Android prototype.** The signed build can be installed and explored. We’re sharing it for feedback while we test reliability across phones and real-world conditions.
+
 | Resource | Link |
 | --- | --- |
 | Product site and captioned demo | [Visit Sentri](https://anshul-real.github.io/sentri-website/) |
 | Signed Android prototype | [Download Sentri 3.8.1](https://github.com/ANSHUL-REAL/sentri/releases/download/v3.8.1/Sentri-3.8.1.apk) |
 | Submission deck | [Read the idea deck](docs/Sentri-Landscape.pdf) |
-| Verification | [Read the prototype test results](Sentri-3.8-Review.md) |
+| Findings and verification | [Read the release review and photo benchmark](Sentri-3.8-Review.md) |
+| Feedback | [Report a bug or share a finding](https://github.com/ANSHUL-REAL/sentri/issues/new) |
 | Website source | [Sentri website repository](https://github.com/ANSHUL-REAL/sentri-website) |
 
 <p>
@@ -25,9 +28,27 @@ Built by **Anshul Nautiyal and Pranav Ajit** for the iQOO Builders Cup Open Inno
 - **Scan a room.** Review camera-like shapes identified across multiple frames and inspect nearby Wi-Fi, Bluetooth or magnetic signals where the hardware permits.
 - **Keep records locally.** Sentri encrypts stored scan evidence, medical cards and Family Circle records on Android. Core checks run without a Sentri account.
 
-## iQOO 16 validation plan
+## What we found
+
+- All 11 automated tests passed. The signed 3.8.1 APK installed and launched on an Android emulator.
+- In a 29-photo benchmark, the model flagged 8 of 13 images with visible cameras using the full frame. With closer crops it flagged 11 of 13. Both approaches also flagged 2 of 16 comparison images.
+- In emulator checks on 3.8.0, a sample medical card reopened after an app restart and a background check-in reminder arrived.
+
+The photo benchmark covers visible cameras in still images. The room scan can miss a camera or flag an ordinary object. [Read the test methods, individual photo results and remaining checks.](Sentri-3.8-Review.md)
+
+## Known limitations and next tests
+
+- **Room scan.** Test in staged rooms with known camera positions and common reflections. Night vision depends on the rear camera passing an infrared compatibility check.
+- **Reminders and SOS.** Check background reminders under different Android permission and battery settings. Test live emergency delivery on physical phones. Journey Guardian alerts the user’s phone, and contacting someone is a separate action.
+- **Language support.** Voice guidance depends on the voices installed on the phone. Some technical and help text remains in English.
+
+### iQOO 16 validation plan
 
 Use the finals handset to compare the current camera model with a quantized build on the same clips, tune the frame sampling rate, and test camera and motion guidance across bright and dim rooms. Measure time to first result, false alerts, missed objects, memory, battery use and surface temperature during longer scans. Current test findings are documented separately from these planned measurements.
+
+## Report a bug or share a finding
+
+Include your Sentri version, phone model, Android version, the feature you used, the steps to reproduce the issue, and what you expected versus what happened. For room scans, note the lighting, distance, and what the object turned out to be if you could verify it. Use sample data or remove identifying details from screenshots. [Open a GitHub issue.](https://github.com/ANSHUL-REAL/sentri/issues/new)
 
 ## Build and test
 
