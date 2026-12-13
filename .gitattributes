@@ -1,0 +1,4 @@
+* text=auto
+*.pdf binary
+*.onnx binary
+*.mp4 binary

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Sentri</string>
+    <string name="title_activity_main">Sentri</string>
+    <string name="package_name">in.teamragnarok.sentri</string>
+    <string name="custom_url_scheme">in.teamragnarok.sentri</string>
+</resources>

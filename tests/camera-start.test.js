@@ -1,0 +1,22 @@
+'use strict';
+const assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs');
+const window={},pending=[];
+const navigator={mediaDevices:{getUserMedia:()=>new Promise(r=>pending.push(r))}};
+let now=0;
+vm.runInNewContext(fs.readFileSync(require.resolve('../js/sensors'),'utf8'),{window,navigator,performance:{now:()=>now},setTimeout:fn=>{now+=1000;queueMicrotask(fn);}});
+const c=window.TGSensors.Camera;
+const stream=()=>{const t={stop(){this.stopped=true;},getCapabilities:()=>({torch:true})};return{t,getTracks:()=>[t],getVideoTracks:()=>[t]};};
+const video={removeAttribute(){},play:()=>Promise.resolve(),readyState:2,videoWidth:800,videoHeight:600};
+(async()=>{
+ const a=stream(),b=stream(),old=c.start(video),fresh=c.start(video);
+ pending[1](b);await fresh;pending[0](a);await old;
+ assert.ok(a.t.stopped);assert.equal(c.track,b.t);assert.equal(video.srcObject,b);
+ const frozen=stream(),v={...video,readyState:0,play:()=>new Promise(()=>{})};
+ const p=c.start(v);pending[2](frozen);await assert.rejects(p,{name:'FrameTimeout'});
+ assert.ok(frozen.t.stopped);assert.equal(v.srcObject,null);assert.ok(b.t.stopped);
+ const late=stream(),cancelled=c.start(video);c.stop();pending[3](late);await cancelled;
+ assert.ok(late.t.stopped);assert.equal(c.track,null);
+ assert.match(c.cameraMessage({name:'NotAllowedError'},true),/Android Settings/);
+ assert.match(c.cameraMessage({name:'NotAllowedError'},false),/browser/);
+ console.log('PASS camera overlap, timeout, stop, permission guidance');
+})().catch(e=>{console.error(e);process.exitCode=1;});
