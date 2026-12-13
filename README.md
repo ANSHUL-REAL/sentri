@@ -45,3 +45,10 @@ Set-Location android
 On macOS or Linux, use `./gradlew assembleDebug` for the last step. The debug APK is written to `android-app/android/app/build/outputs/apk/debug/`.
 
 Capacitor packages the root web app and bundled assets. See the model metadata under `models/` and upstream notices under `vendor/`. Language availability depends on installed Android voices.
+
+## Project credits
+
+Team Ragnarok is Anshul Nautiyal and Pranav Ajit. Project work spans the Android prototype, personal and digital safety tools, on-device vision and privacy features, multilingual guidance, test coverage, website and launch materials.
+
+- [Main launch film](https://github.com/ANSHUL-REAL/sentri/releases/download/v3.8.0/Sentri-Launch-Final-Master.mp4)
+- [Short product demo](https://github.com/ANSHUL-REAL/sentri/releases/download/v3.8.0/Sentri-Demo-Earth-to-Train.mp4)
