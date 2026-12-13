@@ -1,28 +1,37 @@
 # Sentri
 
-Sentri is a personal safety and privacy companion for Android. It helps travellers set check-in reminders, review suspicious payments or messages, and inspect unfamiliar rooms.
+**A personal safety and privacy companion for Android.** Sentri helps travellers set a check-in reminder, review a suspicious message or payment, and take a second look around an unfamiliar room.
 
 Built by **Anshul Nautiyal and Pranav Ajit** for the iQOO Builders Cup Open Innovation track.
 
-- [Project website](https://anshul-real.github.io/sentri-website/)
-- [Signed Android APK](https://github.com/ANSHUL-REAL/sentri/releases/tag/v3.8.0)
-- [Idea deck](docs/Sentri-Landscape.pdf)
-- [Full demo video](https://github.com/ANSHUL-REAL/sentri/releases/download/v3.8.0/Sentri-Return-Ticket-Voiced.mp4)
-- [Verification notes](Sentri-3.8-Review.md)
+| Resource | Link |
+| --- | --- |
+| Product site and captioned demo | [Visit Sentri](https://anshul-real.github.io/sentri-website/) |
+| Signed Android prototype | [Download Sentri 3.8.0](https://github.com/ANSHUL-REAL/sentri/releases/download/v3.8.0/Sentri-3.8.0.apk) |
+| Submission deck | [Read the idea deck](docs/Sentri-Landscape.pdf) |
+| Verification | [Read the prototype test results](Sentri-3.8-Review.md) |
+| Website source | [Sentri website repository](https://github.com/ANSHUL-REAL/sentri-website) |
 
-<img alt="Sentri home screen" src="docs/screenshots/home.png" width="194"> <img alt="Journey Guardian" src="docs/screenshots/journey.png" width="194"> <img alt="UPI QR preview" src="docs/screenshots/upi.png" width="194">
+<p>
+<img alt="Sentri home screen" src="docs/screenshots/home.png" width="181">
+<img alt="Journey Guardian" src="docs/screenshots/journey.png" width="181">
+<img alt="UPI QR preview" src="docs/screenshots/upi.png" width="181">
+</p>
 
-## What it does
+## What you can do
 
-- Journey Guardian sets a local check-in reminder. Family Circle helps you draft a message for a contact you choose. Fake Call schedules a simulated incoming call. SOS offers calling, a siren and optional location sharing.
-- Local checks look for warning signs in URLs, messages and APKs. The UPI QR preview shows any payment ID and amount encoded in the QR.
-- A camera model tracks possible camera shapes across multiple views. Optical reflections, nearby radios and magnetic readings give users additional clues. Results depend on the phone and environment.
-- Android encrypts saved scan records, evidence photos, medical cards and Family Circle entries. Core checks need no Sentri cloud account.
-- Voice guidance supports Hindi, Marathi, Tamil, Telugu, Bengali and English with compatible voices installed.
+- **Check in.** Set a local Journey Guardian reminder and draft a message to a trusted contact. Open SOS if you choose to call, share location or sound an alarm.
+- **Review a digital request.** Preview the payment ID and amount in a UPI QR, look for common warning signs in messages and links, or inspect APK permissions.
+- **Scan a room.** Review camera-like shapes identified across multiple frames and inspect nearby Wi-Fi, Bluetooth or magnetic signals where the hardware permits.
+- **Keep records locally.** Sentri encrypts stored scan evidence, medical cards and Family Circle records on Android. Core checks run without a Sentri account.
 
-## Build the Android app
+## iQOO 16 validation plan
 
-Use Node.js 22 or later, JDK 21 and Android SDK Platform 36. The native app targets Android 7.0 and later.
+Use the finals handset to compare the current camera model with a quantized build on the same clips, tune the frame sampling rate, and test camera and motion guidance across bright and dim rooms. Measure time to first result, false alerts, missed objects, memory, battery use and surface temperature during longer scans. Current test findings are documented separately from these planned measurements.
+
+## Build and test
+
+Use Node.js 22 or later, JDK 21 and Android SDK Platform 36.
 
 ```powershell
 node --test tests/*.test.js
@@ -33,6 +42,6 @@ Set-Location android
 .\gradlew.bat assembleDebug
 ```
 
-On macOS or Linux, run `./gradlew assembleDebug` for the last step. The debug APK is written to `android-app/android/app/build/outputs/apk/debug/`. The v3.8.0 release hosts the separately signed submission build.
+On macOS or Linux, use `./gradlew assembleDebug` for the last step. The debug APK is written to `android-app/android/app/build/outputs/apk/debug/`.
 
-The root HTML, CSS, JavaScript, local models and reference media are packaged by Capacitor. See the model metadata under `models/` and the notices under `vendor/` for upstream components. The release notes describe which features were tested in the browser or on an Android emulator.
+Capacitor packages the root web app and bundled assets. See the model metadata under `models/` and upstream notices under `vendor/`. Language availability depends on installed Android voices.
