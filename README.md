@@ -7,7 +7,7 @@ Built by **Anshul Nautiyal and Pranav Ajit** for the iQOO Builders Cup Open Inno
 | Resource | Link |
 | --- | --- |
 | Product site and captioned demo | [Visit Sentri](https://anshul-real.github.io/sentri-website/) |
-| Signed Android prototype | [Download Sentri 3.8.0](https://github.com/ANSHUL-REAL/sentri/releases/download/v3.8.0/Sentri-3.8.0.apk) |
+| Signed Android prototype | [Download Sentri 3.8.1](https://github.com/ANSHUL-REAL/sentri/releases/download/v3.8.1/Sentri-3.8.1.apk) |
 | Submission deck | [Read the idea deck](docs/Sentri-Landscape.pdf) |
 | Verification | [Read the prototype test results](Sentri-3.8-Review.md) |
 | Website source | [Sentri website repository](https://github.com/ANSHUL-REAL/sentri-website) |
