@@ -1,10 +1,10 @@
 /* Sentri interface tokens and shared components. */
 :root{
-  --bg:#F6F6F4; --card:#FFFFFF; --soft:#F1F1EE; --soft2:#E9E9E5;
+  --bg:#F6F5F0; --card:#FFFFFF; --soft:#F2F0E9; --soft2:#E9E5D9;
   --ink:#141414; --ink2:#3A3A3A; --muted:#6E6E6E; --dim:#A0A09B;
   --line:#E6E6E1; --line2:#D5D5CF;
   --red:#EE3A4F; --red-ink:#C92037; --red-soft:#FDE8EB;
-  --yellow:#FDCF58; --yellow-ink:#8A6100; --yellow-soft:#FFF4D6;
+  --yellow:#FFCD36; --yellow-ink:#755200; --yellow-soft:#FFF1C4;
   --green:#1E8E55; --green-soft:#E2F3E9; --blue:#2F6FDB; --blue-soft:#E6EEFB;
   --font:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
@@ -117,7 +117,7 @@ body.ready .rise:nth-of-type(4){animation-delay:.15s}body.ready .rise:nth-of-typ
 /* ---------- home ---------- */
 .hero{position:relative;overflow:hidden;margin-top:8px;padding:16px 15px 8px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
 .hero::before,.hero::after{content:"";position:absolute;right:0;pointer-events:none}
-.hero::before{top:0;width:25%;height:63%;background:var(--red);clip-path:polygon(0 0,100% 0,100% 100%)}
+.hero::before{top:0;width:25%;height:63%;background:var(--yellow);clip-path:polygon(0 0,100% 0,100% 100%)}
 .hero::after{bottom:0;width:16%;height:24%;background:var(--yellow);clip-path:polygon(100% 0,100% 100%,0 100%)}
 .hero > *{position:relative;z-index:1}
 .hero-k{margin:0 0 5px;color:var(--red-ink);text-transform:uppercase;letter-spacing:.055em;font-weight:800}
@@ -215,7 +215,7 @@ body.ready .rise:nth-of-type(4){animation-delay:.15s}body.ready .rise:nth-of-typ
 .tabbar button{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0 4px;color:var(--dim);font:700 10.5px/1 var(--font)}
 .tabbar button svg{width:22px;height:22px}
 .tabbar button[aria-current="page"]{color:var(--ink)}
-.tabbar button[aria-current="page"]::after{content:"";position:absolute;bottom:-3px;width:18px;height:3px;border-radius:3px;background:var(--red)}
+.tabbar button[aria-current="page"]::after{content:"";position:absolute;bottom:-3px;width:18px;height:3px;border-radius:3px;background:var(--yellow)}
 .tabbar .tab-scan{margin:-16px auto 0;color:var(--ink);width:56px}
 .tabbar .scan-disc{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--ink);color:#fff;box-shadow:0 0 0 4px var(--card)}
 .tabbar .tab-scan svg{width:24px;height:24px;stroke-width:2.3}
@@ -837,3 +837,14 @@ html:not(:lang(en)) .hero-k{max-width:72%;line-height:1.45}
 html:not(:lang(en)) .hero .pill-btn{height:auto;min-height:44px;font-size:14px}
 html:not(:lang(en)) .tile{height:auto;min-height:75px}
 html:not(:lang(en)) .seg button{min-width:0;padding-inline:4px}
+
+/* Builders Cup visual theme. Red remains reserved for urgent actions and warnings. */
+#home .hero{background:#181816;color:#fffdf4;border-color:#181816;padding-bottom:10px}
+#home .hero::after{background:#4d4229}
+#home .hero-k{color:var(--yellow)}
+#home .hero-p{color:#dfded7}
+#home .hero .pill-btn.dark{background:var(--yellow);color:#191814}
+#home .hero .pill-btn.dark svg{color:inherit}
+#home .hero .pill-btn.line{background:transparent;color:#fffdf4;border-color:#a9a69a}
+#home .hero-link svg{color:var(--yellow)}
+.tabbar .scan-disc{background:var(--yellow);color:#191814}

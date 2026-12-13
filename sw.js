@@ -1,7 +1,7 @@
 /* Sentri service worker: keeps the app working with no network.
  * App files: network first (so updates show up), cache as the fallback.
  * Fonts: cache first. The models and the ONNX runtime are cached the first time a scan loads them. */
-const CACHE = 'sentri-v380';
+const CACHE = 'sentri-v381';
 const SHELL = [
   './', 'index.html', 'css/app.css',
   'js/native.js', 'js/detector.js', 'js/sensors.js', 'js/audio.js', 'js/voice.js', 'js/recognizer.js', 'js/infer-worker.js', 'js/radio.js', 'js/spyware-db.js', 'js/guard.js', 'js/net.js', 'js/trackers.js', 'js/safety.js', 'js/agent.js', 'vendor/jsQR.js','js/protected.js','js/infrared.js','js/locale.js','js/life.js','js/inspect.js', 'js/challenge.js', 'js/app.js',
